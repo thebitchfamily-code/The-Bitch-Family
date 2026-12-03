@@ -17,8 +17,7 @@ function renderSupport(){main.append(el('p','Supporting those who support our fa
 function renderFamilyPing(){
  const url='https://script.google.com/macros/s/AKfycbwqWOouCvMERnXcDYf1qmzlAawj_Bv9H_mIONwjX36jUWDTTXknB7wwG2jGBpjX1OAoxQ/exec';
  const frame=el('iframe',null,'ping-frame');frame.src=url;frame.title='Family Ping form';
- const link=el('a','Open Family Ping separately');link.href=url;link.target='_blank';link.rel='noopener noreferrer';
- main.append(el('p','Need your family? Let us know.','muted'),frame,link);
+ main.append(el('p','Need your family? Let us know.','muted'),frame);
 }
 
 function renderFamilyCalendar(){
