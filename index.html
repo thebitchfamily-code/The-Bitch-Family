@@ -21,7 +21,7 @@ function renderFamilyCalendar(){
  const month=button('Month',()=>setMode('MONTH')), agenda=button('Agenda',()=>setMode('AGENDA'));
  function setMode(mode){const url=new URL('https://calendar.google.com/calendar/embed');url.search=new URLSearchParams({src:calendarId,ctz:'Europe/London',hl:'en_GB',wkst:'2',mode,showTitle:'0',showTabs:'0',showCalendars:'0',bgcolor:'#ffffff',color:'#8e63b5'}).toString();frame.src=url.href;month.setAttribute('aria-pressed',String(mode==='MONTH'));agenda.setAttribute('aria-pressed',String(mode==='AGENDA'));month.setAttribute('aria-current',mode==='MONTH'?'page':'false');agenda.setAttribute('aria-current',mode==='AGENDA'?'page':'false');}
  controls.append(month,agenda);main.append(controls,frame);setMode(matchMedia('(max-width: 650px)').matches?'AGENDA':'MONTH');
- const subscribe=el('a','Add to your phone, tablet or computer','calendar-add');subscribe.href='https://object.google.com/object/u/0?cid='+cid;subscribe.target='_blank';subscribe.rel='noopener noreferrer';main.append(subscribe,el('hr',null,'support-divider'));
+ const subscribe=el('a','Add to your phone, tablet or computer','calendar-add');subscribe.href='https://calendar.google.com/calendar?cid='+cid;subscribe.target='_blank';subscribe.rel='noopener noreferrer';main.append(subscribe,el('hr',null,'support-divider'));
  const card=el('div',null,'tile calendar-request-card'), p=el('p'), link=el('a','Calendar Requests');link.href='#page-6';link.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();go(6)});p.append('Visit our ',link,' page to submit a request for something to be added to the family calendar.');card.append(el('strong','Want something added to the calendar?'),p);main.append(card);
 }
 
