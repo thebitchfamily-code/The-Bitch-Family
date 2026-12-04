@@ -112,7 +112,9 @@ function snowBank(){return document.querySelector('#snow-bank');}
 function resetSnow(){clearTimeout(snowMeltTimer);snowDepth=0;snowMelting=false;snowPrevious.clear();const bank=snowBank();if(bank){bank.classList.remove('melting');bank.style.setProperty('--snow-depth','0px');}seasonSky.querySelectorAll('.season-fall').forEach(n=>n.style.visibility='');}
 function snowTick(){snowFrame=0;if(activeSeason!=='christmas'||snowMotion.matches||document.hidden)return;
  const bank=snowBank(),tree=seasonPair.querySelector('svg');if(!bank||!tree)return;
- const ground=seasonFooter.getBoundingClientRect().bottom-8,limit=tree.getBoundingClientRect().height;
+ const ground=seasonFooter.getBoundingClientRect().bottom-8;
+ const patch=tree.querySelector('ellipse');
+ const limit=Math.max(1,(ground-(patch?patch.getBoundingClientRect().bottom:tree.getBoundingClientRect().bottom))/.94);
  const surface=ground-bank.getBoundingClientRect().height;
  for(const flake of seasonSky.querySelectorAll('.season-fall')){const r=flake.getBoundingClientRect(),y=r.bottom,old=snowPrevious.get(flake);snowPrevious.set(flake,y);
  if(old!==undefined&&y<old-5)flake.style.visibility='';
